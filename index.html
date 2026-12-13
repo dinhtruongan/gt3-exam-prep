@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn thi Giải tích III (MAT2503) — HUS KHMT &amp; KHDL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">MAT2503</span>
+      <div>
+        <div class="brand-title">Ôn thi Giải tích III</div>
+        <div class="brand-sub">ĐH KHTN – KHMT &amp; KHDL • 2 Đề mẫu + 56 Bài tập</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Điều hướng chính">
+      <button class="nav-btn active" data-tab="theory">Lý thuyết &amp; Form thi</button>
+      <button class="nav-btn" data-tab="exams">2 Đề mẫu (Giải chi tiết)</button>
+      <button class="nav-btn" data-tab="exercises">56 Bài tập (4 bộ)</button>
+      <button class="nav-btn" data-tab="practice">Thi thử 90p &amp; Flashcards</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <span id="globalProgressPill" class="progress-pill">0 / 56 bài đã làm</span>
+      <button id="themeToggle" class="icon-btn" title="Đổi giao diện Sáng / Tối">Dark mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: THEORY -->
+    <section id="tab-theory" class="tab-panel active">
+      <div class="section-header">
+        <div>
+          <h1>Cấu trúc đề thi &amp; Lý thuyết chuẩn tự luận</h1>
+          <p>Tổng hợp bám sát 100% cấu trúc 4 câu (90 phút) của Đề mẫu 1 &amp; Đề mẫu 2 — MAT2503.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Cấu trúc cố định của đề thi 90 phút</h2>
+        <table class="struct-table">
+          <thead>
+            <tr>
+              <th>Câu</th>
+              <th>Chủ đề</th>
+              <th>Yêu cầu chuẩn trong đề</th>
+              <th>Thời gian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Câu 1</strong></td>
+              <td>Tích phân 2 lớp</td>
+              <td>(a) Vẽ miền, đổi thứ tự tích phân và tính. (b) Tính thể tích khối bằng tọa độ cực.</td>
+              <td>20 phút</td>
+            </tr>
+            <tr>
+              <td><strong>Câu 2</strong></td>
+              <td>Tích phân đường loại II &amp; Green</td>
+              <td>(a) Viết công lực dưới dạng tích phân đường loại II. (b) Phát biểu Định lý Green + tính công trên tam giác kín.</td>
+              <td>20 phút</td>
+            </tr>
+            <tr>
+              <td><strong>Câu 3</strong></td>
+              <td>Diện tích mặt cong</td>
+              <td>Thiết lập công thức diện tích mặt $z = f(x,y)$ + Áp dụng tính diện tích mặt cụ thể (thường dùng tọa độ cực).</td>
+              <td>20 phút</td>
+            </tr>
+            <tr>
+              <td><strong>Câu 4</strong></td>
+              <td>Tích phân mặt loại II &amp; Gauss</td>
+              <td>Phát biểu Định lý Gauss + Bổ sung mặt đáy phụ $S_2$ để tính thông lượng qua bán cầu hở $S_1$.</td>
+              <td>25 phút</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="theoryContainer" class="grid-2"></div>
+
+      <div class="card">
+        <h2>6 Lỗi hay mất điểm nhất cần kiểm tra trước khi nộp bài</h2>
+        <ul id="trapsList" class="trap-list"></ul>
+      </div>
+    </section>
+
+    <!-- TAB 2: MOCK EXAMS -->
+    <section id="tab-exams" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1>Giải chi tiết 2 Đề thi mẫu (2026 – 2027)</h1>
+          <p>Tự giải trước rồi bấm mở lời giải từng câu để đối chiếu. Kèm hình vẽ miền lấy tích phân.</p>
+        </div>
+        <div class="sub-bar" style="margin-bottom:0">
+          <button id="btnShowAllExam" class="btn btn-sm">Hiện tất cả lời giải</button>
+          <button id="btnHideAllExam" class="btn btn-sm">Ẩn tất cả lời giải</button>
+        </div>
+      </div>
+
+      <div class="sub-bar">
+        <button class="btn active-toggle" data-exam="dm1">Đề mẫu 1 (4 câu)</button>
+        <button class="btn" data-exam="dm2">Đề mẫu 2 (4 câu)</button>
+      </div>
+
+      <div id="examContainer"></div>
+    </section>
+
+    <!-- TAB 3: 56 EXERCISES -->
+    <section id="tab-exercises" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1>Ngân hàng 56 Bài tập từ 3 file PDF</h1>
+          <p>Toàn bộ đáp số đã được kiểm chứng bằng SymPy. Tiến độ được lưu tự động trên trình duyệt.</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 1rem 1.25rem;">
+        <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:600;">
+          <span id="progressSummaryText">Tiến độ: 0 / 56 bài (0%)</span>
+          <button id="resetProgressBtn" class="btn btn-sm">Đặt lại tiến độ</button>
+        </div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+        <div class="sub-bar">
+          <button class="btn btn-sm active-toggle" data-cat="all">Tất cả (56)</button>
+          <button class="btn btn-sm" data-cat="green">Định lý Green (15)</button>
+          <button class="btn btn-sm" data-cat="surf1">Mặt loại I (15)</button>
+          <button class="btn btn-sm" data-cat="surf2_a">Mặt loại II &amp; Gauss — Bộ 1 (15)</button>
+          <button class="btn btn-sm" data-cat="surf2_b">Mặt loại II &amp; Gauss — Bộ 2 (11)</button>
+        </div>
+
+        <div class="sub-bar" style="margin-bottom:0">
+          <input id="exerciseSearch" class="search-input" type="text" placeholder="Tìm theo từ khóa (vd: paraboloid, mặt nón, Gauss, elip, trọng tâm...)" />
+          <select id="statusFilter" class="btn btn-sm">
+            <option value="all">Mọi trạng thái</option>
+            <option value="todo">Chưa làm</option>
+            <option value="done">Đã làm</option>
+            <option value="review">Cần xem lại</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="exercisesContainer"></div>
+    </section>
+
+    <!-- TAB 4: PRACTICE & FLASHCARDS -->
+    <section id="tab-practice" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h1>Thi thử 90 phút &amp; Flashcards ôn nhanh</h1>
+          <p>Luyện bấm giờ với đề mẫu hoặc đề tổ hợp 4 câu ngẫu nhiên theo đúng cấu trúc MAT2503.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Flashcards công thức &amp; bẫy thi (Bấm vào thẻ để lật)</h2>
+        <div class="flashcard-wrap">
+          <div id="flashcard" class="flashcard" tabindex="0" role="button" aria-label="Lật thẻ flashcard">
+            <div id="fcLabel" class="flashcard-label">CÂU HỎI 1 / 12</div>
+            <div id="fcContent" class="flashcard-content"></div>
+          </div>
+          <div class="flashcard-controls">
+            <button id="fcPrev" class="btn btn-sm">&larr; Thẻ trước</button>
+            <span id="fcCounter" class="badge">1 / 12</span>
+            <button id="fcNext" class="btn btn-sm">Thẻ sau &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="timer-bar">
+        <div>
+          <div style="font-weight:700; font-size:1rem;">Phòng thi thử 90 phút (MAT2503)</div>
+          <div style="font-size:0.84rem; color:var(--text-muted);">Chọn đề hoặc sinh đề ngẫu nhiên 4 câu, bấm Bắt đầu để tính giờ.</div>
+        </div>
+        <div id="timerDisplay" class="timer-display">90:00</div>
+        <div class="sub-bar" style="margin-bottom:0">
+          <button id="timerStart" class="btn btn-primary btn-sm">Bắt đầu</button>
+          <button id="timerPause" class="btn btn-sm">Tạm dừng</button>
+          <button id="timerReset" class="btn btn-sm">Reset 90p</button>
+        </div>
+      </div>
+
+      <div class="sub-bar">
+        <button id="genExam1" class="btn btn-sm">Nạp Đề mẫu 1</button>
+        <button id="genExam2" class="btn btn-sm">Nạp Đề mẫu 2</button>
+        <button id="genRandom" class="btn btn-primary btn-sm">Sinh đề ngẫu nhiên 4 câu chuẩn cấu trúc</button>
+        <button id="toggleSimAnswers" class="btn btn-sm">Hiện / Ẩn toàn bộ đáp án thi thử</button>
+      </div>
+
+      <div id="simExamContainer"></div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
